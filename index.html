@@ -389,6 +389,10 @@ let timer = null;
 let captionChunks = [];
 let chunkIdx = 0;
 let activeLayer = "A";
+let speechToken = 0;
+let speakingChunk = false;
+let advanceTimeout = null;
+let watchdog = null;
 
 const imgA = document.getElementById("imgA");
 const imgB = document.getElementById("imgB");
@@ -421,12 +425,19 @@ function totalElapsedBefore(i) {
   return t;
 }
 
+// Split long Thai paragraphs into short ~95-char chunks so browsers never cut off TTS mid-sentence
 function splitCaption(text) {
   const parts = [];
   const raw = text.split(/(?<=[\s])/);
   let cur = "";
   for (const w of raw) {
-    if ((cur + w).length > 105 && cur.length > 0) {
+    if (w.length > 110) {
+      if (cur.trim()) { parts.push(cur.trim()); cur = ""; }
+      for (let p = 0; p < w.length; p += 95) {
+        const seg = w.slice(p, p + 95).trim();
+        if (seg) parts.push(seg);
+      }
+    } else if ((cur + w).length > 95 && cur.length > 0) {
       parts.push(cur.trim());
       cur = w;
     } else {
@@ -449,25 +460,92 @@ function buildChapters() {
   });
 }
 
+function clearTimers() {
+  if (advanceTimeout) { clearTimeout(advanceTimeout); advanceTimeout = null; }
+  if (watchdog) { clearInterval(watchdog); watchdog = null; }
+}
+
 function stopSpeech() {
+  speechToken++;
+  speakingChunk = false;
+  clearTimers();
   try {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   } catch (e) {}
 }
 
-function speakCurrent() {
+function advanceSlide() {
+  if (!playing) return;
+  if (idx < slides.length - 1) {
+    goTo(idx + 1, true);
+  } else if (loopOn) {
+    goTo(0, true);
+  } else {
+    pause();
+  }
+}
+
+function speakChunkSequence(startChunk) {
   stopSpeech();
   if (!voiceOn || !playing || !("speechSynthesis" in window)) return;
-  try {
-    const s = slides[idx];
-    const u = new SpeechSynthesisUtterance(s.text);
-    u.lang = "th-TH";
-    u.rate = Math.min(2, Math.max(0.5, speed));
-    const voices = window.speechSynthesis.getVoices();
-    const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("th"));
-    if (thVoice) u.voice = thVoice;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
+  const myToken = speechToken;
+  const s = slides[idx];
+  const voices = window.speechSynthesis.getVoices();
+  const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("th"));
+
+  // Keep-alive nudge for Chrome's ~15s speechSynthesis pause bug
+  watchdog = setInterval(() => {
+    if (myToken !== speechToken || !playing || !voiceOn) {
+      clearTimers();
+      return;
+    }
+    try {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+    } catch (e) {}
+  }, 4000);
+
+  function speakAt(ci) {
+    if (myToken !== speechToken || !playing || !voiceOn) return;
+    if (ci >= captionChunks.length) {
+      speakingChunk = false;
+      clearTimers();
+      // Wait briefly then move smoothly to the next slide after full narration finishes
+      advanceTimeout = setTimeout(() => {
+        if (myToken === speechToken && playing) advanceSlide();
+      }, 900);
+      return;
+    }
+
+    chunkIdx = ci;
+    subtitleText.textContent = captionChunks[ci];
+    elapsedInSlide = (ci / Math.max(1, captionChunks.length)) * s.duration;
+    updateTimeUI(true);
+
+    try {
+      const u = new SpeechSynthesisUtterance(captionChunks[ci]);
+      u.lang = "th-TH";
+      u.rate = Math.min(2, Math.max(0.5, speed));
+      if (thVoice) u.voice = thVoice;
+      speakingChunk = true;
+
+      u.onend = () => {
+        if (myToken !== speechToken) return;
+        speakAt(ci + 1);
+      };
+      u.onerror = () => {
+        if (myToken !== speechToken) return;
+        speakingChunk = false;
+        clearTimers();
+      };
+
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      speakingChunk = false;
+      clearTimers();
+    }
+  }
+
+  speakAt(startChunk);
 }
 
 function getActiveImg() {
@@ -501,7 +579,7 @@ function renderSlide(instant) {
   captionChunks = splitCaption(s.text);
   chunkIdx = 0;
   subtitleText.textContent = captionChunks[0];
-  updateTimeUI();
+  updateTimeUI(true);
 
   Array.from(chaptersEl.children).forEach((el, i) => {
     el.classList.toggle("current", i === idx);
@@ -515,36 +593,35 @@ function updateStatusUI() {
   autoPill.classList.toggle("off", !playing);
 }
 
-function updateTimeUI() {
+function updateTimeUI(skipCaption) {
   const s = slides[idx];
   const overall = totalElapsedBefore(idx) + elapsedInSlide;
   timePill.textContent = (idx + 1) + " / " + slides.length + " • " + fmt(overall) + " / " + fmt(DATA.totalSeconds);
   const pct = Math.min(100, (overall / DATA.totalSeconds) * 100);
   progressBar.style.width = pct.toFixed(2) + "%";
 
-  const frac = Math.min(0.999, elapsedInSlide / s.duration);
-  const ci = Math.floor(frac * captionChunks.length);
-  if (ci !== chunkIdx) {
-    chunkIdx = ci;
-    subtitleText.textContent = captionChunks[chunkIdx];
+  if (!skipCaption && !speakingChunk) {
+    const frac = Math.min(0.999, elapsedInSlide / s.duration);
+    const ci = Math.floor(frac * captionChunks.length);
+    if (ci !== chunkIdx) {
+      chunkIdx = ci;
+      subtitleText.textContent = captionChunks[chunkIdx];
+    }
   }
 }
 
 function tick() {
   if (!playing) return;
+  // When Thai voice is actively speaking chunks, let utterance.onend drive slide advance
+  if (voiceOn && speakingChunk) return;
+
   const s = slides[idx];
   elapsedInSlide += 0.25 * speed;
   if (elapsedInSlide >= s.duration) {
-    if (idx < slides.length - 1) {
-      goTo(idx + 1, true);
-    } else if (loopOn) {
-      goTo(0, true);
-    } else {
-      pause();
-    }
+    advanceSlide();
     return;
   }
-  updateTimeUI();
+  updateTimeUI(false);
 }
 
 function play() {
@@ -552,7 +629,7 @@ function play() {
   updateStatusUI();
   getActiveImg().classList.remove("paused");
   if (!timer) timer = setInterval(tick, 250);
-  speakCurrent();
+  speakChunkSequence(chunkIdx);
 }
 
 function pause() {
@@ -565,13 +642,14 @@ function pause() {
 function goTo(newIdx, keepPlaying) {
   idx = ((newIdx % slides.length) + slides.length) % slides.length;
   elapsedInSlide = 0;
+  stopSpeech();
   renderSlide(false);
   if (keepPlaying) {
     playing = true;
     updateStatusUI();
     getActiveImg().classList.remove("paused");
     if (!timer) timer = setInterval(tick, 250);
-    speakCurrent();
+    speakChunkSequence(0);
   } else {
     pause();
   }
@@ -591,7 +669,7 @@ voiceBtn.onclick = () => {
   voiceOn = !voiceOn;
   voiceBtn.classList.toggle("active", voiceOn);
   voiceBtn.textContent = voiceOn ? "🔊 เสียงไทย: เปิด" : "🔇 เสียงไทย: ปิด";
-  if (voiceOn && playing) speakCurrent();
+  if (voiceOn && playing) speakChunkSequence(chunkIdx);
   else stopSpeech();
 };
 
@@ -604,7 +682,7 @@ subBtn.onclick = () => {
 
 speedSelect.onchange = () => {
   speed = parseFloat(speedSelect.value);
-  if (playing && voiceOn) speakCurrent();
+  if (playing && voiceOn) speakChunkSequence(chunkIdx);
 };
 
 document.getElementById("fsBtn").onclick = () => {
@@ -622,7 +700,7 @@ buildChapters();
 renderSlide(true);
 updateStatusUI();
 timer = setInterval(tick, 250);
-setTimeout(() => speakCurrent(), 400);
+setTimeout(() => speakChunkSequence(0), 400);
 </script>
 </body>
 </html>
