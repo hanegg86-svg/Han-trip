@@ -60,6 +60,11 @@
       font-family: 'Prompt', sans-serif;
     }
 
+    :root {
+      --header-h: 112px;
+      --footer-h: 76px;
+    }
+
     /* Slide transitions */
     .slide {
       position: absolute;
@@ -70,7 +75,11 @@
       transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 7.5rem 1rem 6rem;
+      padding-top: calc(var(--header-h) + 1rem);
+      padding-right: 1rem;
+      padding-bottom: calc(var(--footer-h) + 1.75rem);
+      padding-left: 1rem;
+      scroll-padding-top: calc(var(--header-h) + 1rem);
     }
 
     .slide.active {
@@ -88,7 +97,10 @@
 
     @media (min-width: 768px) {
       .slide {
-        padding: 7.5rem 2.5rem 6rem;
+        padding-top: calc(var(--header-h) + 1.25rem);
+        padding-right: 2.5rem;
+        padding-bottom: calc(var(--footer-h) + 1.75rem);
+        padding-left: 2.5rem;
       }
     }
 
@@ -252,35 +264,37 @@
 
     <!-- Row 2: Senior-Friendly Audio Narration Bar -->
     <div class="bg-pine text-cream border-t border-white/10">
-      <div class="max-w-6xl mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <button id="playAudioBtn" onclick="playCurrentSlideAudio()" class="inline-flex items-center gap-1.5 bg-sunset hover:bg-amber-600 text-white font-heading font-semibold text-xs sm:text-sm px-3 sm:px-4 py-1.5 rounded-xl shadow transition active:scale-95">
+          <button id="playAudioBtn" onclick="playCurrentSlideAudio()" class="inline-flex items-center gap-1.5 bg-sunset hover:bg-amber-600 text-white font-heading font-semibold text-xs sm:text-sm px-2.5 sm:px-4 py-1.5 rounded-xl shadow transition active:scale-95">
             <span>🔊</span>
-            <span>ฟังเสียงบรรยายสไลด์นี้</span>
+            <span class="sm:hidden">ฟังบรรยาย</span>
+            <span class="hidden sm:inline">ฟังเสียงบรรยายสไลด์นี้</span>
           </button>
-          <button id="pauseAudioBtn" onclick="pauseOrResumeAudio()" class="inline-flex items-center gap-1 bg-white/15 hover:bg-white/25 text-cream font-heading text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 rounded-xl transition">
+          <button id="pauseAudioBtn" onclick="pauseOrResumeAudio()" class="inline-flex items-center gap-1 bg-white/15 hover:bg-white/25 text-cream font-heading text-xs sm:text-sm px-2 sm:px-3 py-1.5 rounded-xl transition" aria-label="พักเสียงบรรยาย">
             <span id="pauseIcon">⏸</span>
             <span id="pauseText" class="hidden sm:inline">พัก</span>
           </button>
-          <button id="stopAudioBtn" onclick="stopAudio()" class="inline-flex items-center gap-1 bg-white/15 hover:bg-white/25 text-cream font-heading text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 rounded-xl transition">
+          <button id="stopAudioBtn" onclick="stopAudio()" class="inline-flex items-center gap-1 bg-white/15 hover:bg-white/25 text-cream font-heading text-xs sm:text-sm px-2 sm:px-3 py-1.5 rounded-xl transition" aria-label="หยุดเสียงบรรยาย">
             <span>⏹</span>
             <span class="hidden sm:inline">หยุด</span>
           </button>
           <!-- Animated Sound Wave -->
-          <div id="soundWave" class="sound-wave ml-1" aria-hidden="true">
+          <div id="soundWave" class="sound-wave hidden sm:inline-flex ml-1" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 ml-auto">
+        <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
           <label for="speechRateSelect" class="text-[11px] sm:text-xs text-cream/80 font-heading hidden sm:inline">ความเร็ว:</label>
-          <select id="speechRateSelect" onchange="changeSpeechRate(this.value)" class="bg-white/15 text-cream text-xs font-heading rounded-lg px-2 py-1 border border-white/20 focus:outline-none">
-            <option value="0.75" class="text-pine">ช้ามาก 0.75x</option>
-            <option value="0.85" selected class="text-pine">ช้ากำลังดี 0.85x</option>
+          <select id="speechRateSelect" onchange="changeSpeechRate(this.value)" class="bg-white/15 text-cream text-[11px] sm:text-xs font-heading rounded-lg px-1.5 sm:px-2 py-1 border border-white/20 focus:outline-none">
+            <option value="0.75" class="text-pine">ช้า 0.75x</option>
+            <option value="0.85" selected class="text-pine">พอดี 0.85x</option>
             <option value="1.0" class="text-pine">ปกติ 1.0x</option>
           </select>
-          <button onclick="toggleScriptBox()" class="text-[11px] sm:text-xs font-heading underline underline-offset-2 text-amber-200 hover:text-white">
-            อ่านบทบรรยาย
+          <button onclick="toggleScriptBox()" class="text-[11px] sm:text-xs font-heading underline underline-offset-2 text-amber-200 hover:text-white shrink-0">
+            <span class="sm:hidden">บทบรรยาย</span>
+            <span class="hidden sm:inline">อ่านบทบรรยาย</span>
           </button>
         </div>
       </div>
@@ -288,7 +302,7 @@
   </header>
 
   <!-- Floating Readable Script Box (for seniors or when TTS unavailable) -->
-  <div id="scriptBox" class="hidden fixed top-[7.5rem] left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-2xl bg-amber-50 border-2 border-sunset rounded-2xl shadow-2xl p-4 sm:p-5 text-pine">
+  <div id="scriptBox" style="top: calc(var(--header-h, 112px) + 0.5rem);" class="hidden fixed left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-2xl bg-amber-50 border-2 border-sunset rounded-2xl shadow-2xl p-4 sm:p-5 text-pine">
     <div class="flex items-center justify-between gap-2 mb-2">
       <div class="flex items-center gap-2 font-heading font-semibold text-sm sm:text-base text-sunset">
         <span>📖</span>
@@ -306,7 +320,7 @@
   <main id="deck" class="relative w-full h-full">
 
     <!-- ==================== SLIDE 1: COVER ==================== -->
-    <section class="slide active cover-bg text-cream flex items-center justify-center" data-slide="0">
+    <section class="slide active cover-bg text-cream flex items-start sm:items-center justify-center" data-slide="0">
       <div class="max-w-4xl w-full mx-auto text-center px-2 py-4">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur border border-white/25 text-xs sm:text-sm font-heading tracking-wide mb-4">
           <span class="w-2.5 h-2.5 rounded-full bg-sunset animate-pulse"></span>
@@ -1342,8 +1356,30 @@
       showToast('รีเซ็ตเช็กลิสต์เรียบร้อยแล้ว');
     }
 
+    // Dynamically sync fixed header/footer heights so slide top/bottom content is never obscured
+    function syncChromeOffsets() {
+      const header = document.querySelector('header');
+      const footer = document.querySelector('footer');
+      if (header) {
+        document.documentElement.style.setProperty('--header-h', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+      }
+      if (footer) {
+        document.documentElement.style.setProperty('--footer-h', `${Math.ceil(footer.getBoundingClientRect().height)}px`);
+      }
+    }
+
     // Initialize App
     window.addEventListener('DOMContentLoaded', async () => {
+      syncChromeOffsets();
+      window.addEventListener('resize', syncChromeOffsets);
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(syncChromeOffsets);
+        const header = document.querySelector('header');
+        const footer = document.querySelector('footer');
+        if (header) ro.observe(header);
+        if (footer) ro.observe(footer);
+      }
+
       updateUI();
       try {
         db = await openDB();
@@ -1362,6 +1398,7 @@
         document.getElementById('checklistStatus').textContent = 'โหมดชั่วคราว (ไม่พบ IndexedDB)';
       }
       renderChecklist();
+      syncChromeOffsets();
     });
   </script>
 </body>
