@@ -165,6 +165,40 @@
       letter-spacing: 0.01em;
       pointer-events: none;
     }
+    .postcard[data-place] {
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .postcard[data-place]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(30, 70, 58, 0.16);
+    }
+    .postcard[data-place]:active {
+      transform: scale(0.99);
+    }
+    .postcard-hint {
+      position: absolute;
+      right: 0.65rem;
+      top: 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #1E463A;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      pointer-events: none;
+    }
+    #placeModal {
+      transition: opacity 0.22s ease;
+    }
+    #placeModal.hidden {
+      display: none;
+    }
 
     /* Audio wave animation */
     .sound-wave {
@@ -346,7 +380,7 @@
         </p>
 
         <!-- Postcard Photo: Kaeng Krachan National Park -->
-        <div class="postcard max-w-2xl mx-auto mb-6 border-2 border-white/25 shadow-2xl">
+        <div class="postcard max-w-2xl mx-auto mb-6 border-2 border-white/25 shadow-2xl" data-place="kaeng-krachan-park">
           <div class="postcard-media">
             <img
               src="https://commons.wikimedia.org/wiki/Special:FilePath/Kaeng_Krachan_National_Park_Petchaburi_Thailand.jpg?width=1280"
@@ -405,7 +439,7 @@
         </div>
 
         <!-- Scenic Photo: Kaeng Krachan Lake -->
-        <div class="postcard mb-6">
+        <div class="postcard mb-6" data-place="kaeng-krachan-lake">
           <div class="postcard-media">
             <img
               src="https://commons.wikimedia.org/wiki/Special:FilePath/Boats_at_Kaengkrachan_lake.jpg?width=1280"
@@ -499,7 +533,7 @@
 
         <!-- Three Scenic Postcards Side-by-Side: Plaiyuan, Kaeng Krachan Sunset & Rim Kaeng -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-          <div class="postcard">
+          <div class="postcard" data-place="plaiyuan">
             <div class="postcard-media">
               <img
                 src="https://img.wongnai.com/p/800x0/2022/07/29/4f9081eb7d074a7bbed944118b094997.jpg"
@@ -521,7 +555,7 @@
             </div>
           </div>
 
-          <div class="postcard">
+          <div class="postcard" data-place="kaeng-krachan-dam">
             <div class="postcard-media">
               <img
                 src="https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B9%81%E0%B8%AA%E0%B8%87%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2_%E0%B8%93_%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99.jpg?width=1280"
@@ -551,7 +585,7 @@
             </div>
           </div>
 
-          <div class="postcard">
+          <div class="postcard" data-place="rimkaeng">
             <div class="postcard-media">
               <img
                 src="https://img.wongnai.com/p/800x0/2023/02/15/cecb7c64fd8e4f0ca8557e9afe3743e3.jpg"
@@ -677,7 +711,7 @@
 
         <!-- Three Scenic Postcards Side-by-Side -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-          <div class="postcard">
+          <div class="postcard" data-place="phanoen-thung">
             <div class="postcard-media">
               <img
                 src="https://commons.wikimedia.org/wiki/Special:FilePath/Khao_Phanoen_Thung_viewpoint_Kaeng_Krachan_National_Park_4.jpg?width=1000"
@@ -698,7 +732,7 @@
             <div class="px-3 py-2 bg-white text-xs font-heading text-pine">ทะเลหมอกยามเช้า เขาพะเนินทุ่ง (รถ 4x4)</div>
           </div>
 
-          <div class="postcard">
+          <div class="postcard" data-place="chamchuri-market">
             <div class="postcard-media">
               <img
                 src="https://img.wongnai.com/p/800x0/2023/11/19/ea71aa7b1b1e448782a05766d5d712bc.jpg"
@@ -720,7 +754,7 @@
             <div class="px-3 py-2 bg-white text-xs font-heading text-pine">ตลาดชุมชนริมแม่น้ำเพชรบุรี บ้านถ้ำเสือ</div>
           </div>
 
-          <div class="postcard">
+          <div class="postcard" data-place="kissa-cafe">
             <div class="postcard-media">
               <img
                 src="https://commons.wikimedia.org/wiki/Special:FilePath/Espresso_coffee_and_Caffee_latte_and_wooden_table_in_a_cafe.jpg?width=1000"
@@ -829,7 +863,7 @@
         </div>
 
         <!-- Scenic Photo: Thai Family Dining -->
-        <div class="postcard mb-5">
+        <div class="postcard mb-5" data-place="payunh">
           <div class="postcard-media">
             <img
               src="https://commons.wikimedia.org/wiki/Special:FilePath/Tom_yam_kung_maenam.jpg?width=1280"
@@ -1029,6 +1063,41 @@
       </button>
     </div>
   </footer>
+
+  <!-- Interactive Place Review & Details Modal -->
+  <div id="placeModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="placeModalTitle" onclick="if(event.target === this) closePlaceModal()">
+    <div class="bg-cream border border-pine/15 rounded-3xl shadow-2xl w-full max-w-xl max-h-[88vh] overflow-y-auto text-pine">
+      <div class="relative">
+        <img id="placeModalImg" src="" alt="" class="w-full h-48 sm:h-60 object-cover bg-pine/10" referrerpolicy="no-referrer">
+        <button onclick="closePlaceModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white font-heading text-base flex items-center justify-center shadow-lg transition" aria-label="ปิดหน้าต่าง">✕</button>
+        <span id="placeModalTag" class="absolute left-3 bottom-3 px-3 py-1 rounded-full bg-pine/85 backdrop-blur text-cream text-xs font-heading font-medium"></span>
+      </div>
+      <div class="p-4 sm:p-5 space-y-3">
+        <div>
+          <h3 id="placeModalTitle" class="text-xl sm:text-2xl font-heading font-bold text-pine leading-snug"></h3>
+          <p id="placeModalRating" class="text-xs sm:text-sm font-heading font-semibold text-sunset mt-1"></p>
+        </div>
+
+        <p id="placeModalDesc" class="text-sm sm:text-base text-pine/85 leading-relaxed"></p>
+
+        <div id="placeModalHighlightsWrap" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs sm:text-sm">
+          <div id="placeModalHighlightsTitle" class="font-heading font-semibold text-sunset mb-1"></div>
+          <div id="placeModalHighlights" class="text-pine/90 leading-relaxed"></div>
+        </div>
+
+        <div id="placeModalBackupWrap" class="hidden bg-sage/80 border border-pine/15 rounded-2xl p-3.5 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+          <div id="placeModalBackupText" class="text-pine/90"></div>
+          <a id="placeModalBackupMap" href="#" target="_blank" rel="noopener noreferrer" class="font-heading text-river underline underline-offset-2 hover:text-pine shrink-0">📍 แผนที่ร้านสำรอง</a>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center gap-2">
+          <a id="placeModalMapBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-pine hover:bg-pine/90 text-cream font-heading font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">📍 เปิด Google Maps</a>
+          <a id="placeModalReviewBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 bg-sunset hover:bg-amber-600 text-white font-heading font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">📖 อ่านรีวิว Wongnai ↗</a>
+          <button id="placeModalPhoneBtn" type="button" class="hidden inline-flex items-center gap-1.5 bg-river/15 hover:bg-river/25 text-river font-heading font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition"></button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-20 left-1/2 z-50 bg-pine text-cream text-xs sm:text-sm font-heading px-4 py-2.5 rounded-full shadow-xl border border-white/15">
@@ -1484,9 +1553,204 @@
       }
     }
 
+    // Interactive Place Details & Reviews Data (for clickable postcard photos)
+    const PLACE_DETAILS = {
+      'kaeng-krachan-park': {
+        tag: '🏞️ ไฮไลต์ทริป • 3 วัน 2 คืน',
+        title: 'อุทยานแห่งชาติแก่งกระจาน & เรือนวารี รีสอร์ท',
+        rating: '📍 อ.แก่งกระจาน จ.เพชรบุรี • ที่พักหลักตลอด 2 คืน',
+        desc: 'อุทยานแห่งชาติที่ใหญ่ที่สุดในประเทศไทย โอบล้อมด้วยขุนเขา ทะเลหมอก และแม่น้ำเพชรบุรี ครอบครัวเราพักที่เรือนวารี รีสอร์ท ริมแม่น้ำเพชรบุรี บรรยากาศสงบ ร่มรื่น เดินน้อย เหมาะสำหรับครอบครัว 3 เจเนอเรชันครับ',
+        highlightsTitle: '🏡 ข้อมูลที่พักหลัก',
+        highlights: 'เรือนวารี รีสอร์ท • 267 หมู่ที่ 1 ต.แก่งกระจาน อ.แก่งกระจาน จ.เพชรบุรี • พัก 2 คืน (31 ธ.ค. 2569 – 2 ม.ค. 2570)',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%A7%E0%B8%B2%E0%B8%A3%E0%B8%B5%20%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5',
+        phone: '083 828 2369',
+        phoneLabel: 'เรือนวารี รีสอร์ท'
+      },
+      'kaeng-krachan-lake': {
+        tag: '🚤 ทะเลสาบแก่งกระจาน',
+        title: 'ริมทะเลสาบ & เขื่อนแก่งกระจาน',
+        rating: '📍 จุดท่องเที่ยวหลัก อ.แก่งกระจาน จ.เพชรบุรี',
+        desc: 'ทะเลสาบน้ำจืดขนาดใหญ่โอบล้อมด้วยทิวเขาสลับซับซ้อน อากาศช่วงปลายปี–ปีใหม่เย็นสบาย เหมาะสำหรับขับรถชมวิว แวะถ่ายรูปครอบครัว และพักผ่อนริมน้ำแบบไม่เร่งรีบ',
+        highlightsTitle: '💛 เคล็ดลับเดินทาง 2 คัน (8 ท่าน)',
+        highlights: 'วิ่งเกาะขบวนกัน แวะพักยืดเส้นยืดสายให้ผู้สูงอายุ 70 ปี เตรียมเสื้อคลุมกันลมและยาประจำตัวไว้ใกล้ตัวในรถคันที่ 1',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B9%80%E0%B8%82%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5'
+      },
+      'plaiyuan': {
+        tag: '🍽️ มื้อเที่ยง 31 ธ.ค. • 10:30 – 12:00 น.',
+        title: 'ร้านอาหารเปลญวน เพชรบุรี',
+        rating: '⭐ 4.4 / 5 (3,584 รีวิว • อันดับ #2 ร้านอาหารไทยเพชรบุรี)',
+        desc: 'ร้านดังระดับตำนานเปิดมานานกว่า 21 ปี ตกแต่งสไตล์วินเทจ-บ้านไม้สะสมของเก่า บรรยากาศกว้างขวาง มีห้องแอร์เย็นสบาย ที่จอดรถสะดวก เหมาะสำหรับครอบครัวและผู้สูงอายุ อาหารเสิร์ฟไว ราคาเป็นมิตร (~101–250 บาท/คน) เปิด 10:00–21:30 น. (ปิดวันพุธ)',
+        highlightsTitle: '✨ เมนูเด็ดแนะนำจากรีวิว',
+        highlights: 'หมูคอนโด • แกงคั่วหัวตาลหมูย่าง • หลนเนื้อปูทะเล • ไข่ฟูปูม้วน • ส้มตำผักหวาน • ปลากะพงนพเก้า',
+        backupText: '🔄 ร้านสำรองใกล้ๆ: ร้านอาหารบ้านริมน้ำ เพชรบุรี (ห่าง ~3.7 กม. • เปิดทุกวัน 10:00–21:30 น. • โทร 032 402 277)',
+        backupMapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%99%E0%B9%89%E0%B8%B3%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%8D%E0%B8%A7%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5',
+        reviewUrl: 'https://www.wongnai.com/restaurants/pleyuan',
+        phone: '089 081 2559',
+        phoneLabel: 'ร้านอาหารเปลญวน เพชรบุรี'
+      },
+      'kaeng-krachan-dam': {
+        tag: '🌅 ยามเย็น 31 ธ.ค. • 16:00 – 17:30 น.',
+        title: 'สันเขื่อนแก่งกระจาน (จุดชมพระอาทิตย์ตก)',
+        rating: '📍 จุดชมวิวส่งท้ายปี • เดินน้อย ถ่ายรูปครอบครัวสวยมาก',
+        desc: 'จุดชมแสงสุดท้ายยามเย็นยอดนิยมของเพชรบุรี สามารถขับรถจอดใกล้จุดชมวิวได้ เดินไม่ไกล เห็นวิวทะเลสาบกว้างและทิวเขาสะท้อนแสงอาทิตย์ตกอย่างสวยงาม',
+        highlightsTitle: '💛 คำแนะนำสำหรับผู้สูงอายุ',
+        highlights: 'ช่วงเย็นบนสันเขื่อนลมค่อนข้างแรง แนะนำพกเสื้อคลุมกันลมให้คุณตาคุณยาย และมาถึงช่วง 16:30 น. เพื่อเก็บแสงสวยก่อนมืดครับ',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B9%80%E0%B8%82%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5'
+      },
+      'rimkaeng': {
+        tag: '🐟 มื้อเย็น 31 ธ.ค. • 18:00 – 19:30 น.',
+        title: 'ร้านอาหารริมแก่ง แก่งกระจาน',
+        rating: '⭐ 3.5 / 5 (72 รีวิว Wongnai) • วิวริมเขื่อนแก่งกระจาน',
+        desc: 'ร้านอาหารไทย-ปลาแม่น้ำสดริมเขื่อนแก่งกระจาน มองเห็นวิวทะเลสาบชัดเจน บรรยากาศดีเหมาะสำหรับมื้อเย็นส่งท้ายปีเก่า เปิด 08:00–21:00 น. แนะนำโทรจองโต๊ะสำหรับ 8 ท่านล่วงหน้า',
+        highlightsTitle: '✨ เมนูเด็ดแนะนำจากรีวิว',
+        highlights: 'ต้มยำปลาบึก • ปลากดผัดฉ่า • ปลาบู่นึ่งซีอิ๊ว • ลาบเนื้อปลากราย • ทอดมันปลากราย',
+        backupText: '🔄 ร้านสำรองใกล้ๆ: ร้านอาหารชายหาดแก่งกระจาน (ริมเขื่อนใกล้กัน • ปลาแม่น้ำสด • โทร 089 258 8790)',
+        backupMapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5',
+        reviewUrl: 'https://www.wongnai.com/restaurants/106911qB-%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87',
+        phone: '089 804 0892',
+        phoneLabel: 'ร้านอาหารริมแก่ง'
+      },
+      'phanoen-thung': {
+        tag: '☁️ เช้ามืด 1 ม.ค. • 04:45 – 08:30 น.',
+        title: 'จุดชมวิวทะเลหมอก เขาพะเนินทุ่ง',
+        rating: '📍 อุทยานแห่งชาติแก่งกระจาน • ขึ้นครบทั้ง 8 คนรวมผู้ใหญ่ 70 ปี',
+        desc: 'จุดชมทะเลหมอกรับแสงแรกวันปีใหม่ที่สวยที่สุดแห่งหนึ่งของภาคตะวันตก สูงจากระดับน้ำทะเลกว่า 1,200 เมตร ต้องใช้รถขับเคลื่อน 4 ล้อ (4x4) ขึ้นตามรอบเวลาที่อุทยานกำหนด',
+        highlightsTitle: '💛 การเตรียมตัวสำหรับผู้สูงอายุ 70 ปี',
+        highlights: 'จัดให้นั่งเบาะหน้า/ที่นั่งมั่นคง ทานยาแก้เมารถล่วงหน้า พกยาดม เสื้อกันหนาวอุ่นๆ และหมอนรองคอ เพื่อความสบายตลอดเส้นทางโค้งครับ',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%88%E0%B8%B8%E0%B8%94%E0%B8%8A%E0%B8%A1%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%9E%E0%B8%B0%E0%B9%80%E0%B8%99%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%20%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99'
+      },
+      'chamchuri-market': {
+        tag: '🛶 สายๆ 1 ม.ค. • 09:30 – 11:30 น.',
+        title: 'ตลาดริมน้ำจามจุรี (บ้านถ้ำเสือ แก่งกระจาน)',
+        rating: '⭐ 3.7 / 5 (Wongnai) • ตลาดชุมชนริมแม่น้ำเพชรบุรี',
+        desc: 'ตลาดชุมชนอบอุ่นใต้ร่มไม้ใหญ่ริมแม่น้ำเพชรบุรี มีของกินพื้นบ้าน ขนมไทยโบราณโฮมเมด น้ำมะพร้าวสด และที่นั่งพักผ่อนริมน้ำเย็นสบาย ไม่มีค่าเข้าชม',
+        highlightsTitle: '📌 หมายเหตุเวลาเปิด-ปิด',
+        highlights: 'ปกติเปิดทุกวันเสาร์–อาทิตย์ 09:00–17:00 น. แนะนำเช็กเพจตลาดก่อนออกเดินทางว่าเปิดพิเศษวันขึ้นปีใหม่ (พฤ.–ศ.) ด้วยนะครับ',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%88%E0%B8%B2%E0%B8%A1%E0%B8%88%E0%B8%B8%E0%B8%A3%E0%B8%B5%20%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%96%E0%B9%89%E0%B8%B3%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5',
+        reviewUrl: 'https://www.wongnai.com/attractions/2564082ho-%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%88%E0%B8%B2%E0%B8%A1%E0%B8%88%E0%B8%B8%E0%B8%A3%E0%B8%B5'
+      },
+      'kissa-cafe': {
+        tag: '☕ บ่าย 1 ม.ค. • 14:00 – 15:30 น.',
+        title: "Kissa cafe' แก่งกระจาน",
+        rating: '📍 เปิด 09:00 – 18:00 น. • พักคลายร้อนช่วงบ่าย',
+        desc: 'คาเฟ่บรรยากาศอบอุ่นน่านั่งในโซนแก่งกระจาน เหมาะสำหรับพักหลบแดดช่วงบ่าย จิบกาแฟ-เครื่องดื่มเย็นๆ และถ่ายรูปครอบครัวสบายๆ ก่อนกลับรีสอร์ท',
+        highlightsTitle: '🍰 กิจกรรมแนะนำ',
+        highlights: 'นั่งพักตากแอร์สบายๆ หลังเที่ยวช่วงเช้าครบทั้งครอบครัว สั่งเครื่องดื่มและเบเกอรี่รองท้องก่อนมื้อเย็น',
+        backupText: '🔄 คาเฟ่สำรองใกล้ๆ: พริบพรี คาเฟ่ (Pribpree Cafe) แก่งกระจาน (คาเฟ่บรรยากาศร่มรื่น ถ่ายรูปสวย)',
+        backupMapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%9E%E0%B8%A3%E0%B8%B4%E0%B8%9A%E0%B8%9E%E0%B8%A3%E0%B8%B5%20%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kissa%20cafe%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5',
+        phone: '082 236 2298',
+        phoneLabel: 'Kissa cafe'
+      },
+      'payunh': {
+        tag: '🍲 มื้อเที่ยงปิดทริป 2 ม.ค. • 11:30 – 13:00 น.',
+        title: 'ป้าหยันร้านอาหารไทยเพชรบุรี',
+        rating: '⭐ 4.6 / 5 (2,070 รีวิว • มิชลินไกด์)',
+        desc: 'ร้านอาหารไทยรสจัดจ้านชื่อดังของเพชรบุรีที่ได้รับคัดเลือกในมิชลินไกด์ ตกแต่งร้านสวยร่มรื่น มีที่นั่งทั้งโซนห้องแอร์และสวน บริการดีเยี่ยม เปิดทุกวัน 11:00–21:00 น. (แนะนำโทรจองโต๊ะล่วงหน้า 2–3 วัน)',
+        highlightsTitle: '✨ จุดเด่นจากรีวิว',
+        highlights: 'อาหารไทยสูตรต้นตำรับรสชาติเข้มข้น ร้านสวยสะอาด เหมาะสำหรับมื้อพิเศษปิดทริปครอบครัวก่อนขับตรงกลับนนทบุรี',
+        backupText: '🔄 ร้านสำรองใกล้ๆ: ร้านอาหารพวงเพชร เพชรบุรี (ถ.เพชรเกษม ต.ไร่ส้ม ทางผ่านกลับนนทบุรี • เปิด 10:00–21:00 น.)',
+        backupMapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%9E%E0%B8%A7%E0%B8%87%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%A2%E0%B8%B1%E0%B8%99%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5',
+        reviewUrl: 'https://www.wongnai.com/restaurants/257328XN-%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%A2%E0%B8%B1%E0%B8%99',
+        phone: '032 598 229',
+        phoneLabel: 'ป้าหยันร้านอาหารไทยเพชรบุรี'
+      }
+    };
+
+    function openPlaceModal(key, imgSrc) {
+      const data = PLACE_DETAILS[key];
+      if (!data) return;
+
+      const modal = document.getElementById('placeModal');
+      const imgEl = document.getElementById('placeModalImg');
+      imgEl.src = imgSrc || '';
+      imgEl.alt = data.title;
+      document.getElementById('placeModalTag').textContent = data.tag;
+      document.getElementById('placeModalTitle').textContent = data.title;
+      document.getElementById('placeModalRating').textContent = data.rating || '';
+      document.getElementById('placeModalDesc').textContent = data.desc;
+
+      const hlWrap = document.getElementById('placeModalHighlightsWrap');
+      if (data.highlights) {
+        document.getElementById('placeModalHighlightsTitle').textContent = data.highlightsTitle || 'รายละเอียดเพิ่มเติม';
+        document.getElementById('placeModalHighlights').textContent = data.highlights;
+        hlWrap.classList.remove('hidden');
+      } else {
+        hlWrap.classList.add('hidden');
+      }
+
+      const bkWrap = document.getElementById('placeModalBackupWrap');
+      if (data.backupText) {
+        document.getElementById('placeModalBackupText').textContent = data.backupText;
+        document.getElementById('placeModalBackupMap').href = data.backupMapUrl || '#';
+        bkWrap.classList.remove('hidden');
+      } else {
+        bkWrap.classList.add('hidden');
+      }
+
+      document.getElementById('placeModalMapBtn').href = data.mapUrl || '#';
+
+      const reviewBtn = document.getElementById('placeModalReviewBtn');
+      if (data.reviewUrl) {
+        reviewBtn.href = data.reviewUrl;
+        reviewBtn.classList.remove('hidden');
+      } else {
+        reviewBtn.classList.add('hidden');
+      }
+
+      const phoneBtn = document.getElementById('placeModalPhoneBtn');
+      if (data.phone) {
+        phoneBtn.textContent = `📞 ${data.phone}`;
+        phoneBtn.onclick = () => copyText(data.phone, data.phoneLabel || data.title);
+        phoneBtn.classList.remove('hidden');
+      } else {
+        phoneBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closePlaceModal() {
+      document.getElementById('placeModal').classList.add('hidden');
+    }
+
+    function initInteractivePostcards() {
+      document.querySelectorAll('.postcard[data-place]').forEach(card => {
+        const key = card.dataset.place;
+        const media = card.querySelector('.postcard-media');
+        if (media && !media.querySelector('.postcard-hint')) {
+          const hint = document.createElement('span');
+          hint.className = 'postcard-hint';
+          hint.textContent = PLACE_DETAILS[key]?.reviewUrl ? '🔍 ดูรีวิว' : '🔍 ดูรายละเอียด';
+          media.appendChild(hint);
+        }
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        const trigger = () => {
+          const img = card.querySelector('img.postcard-img');
+          openPlaceModal(key, img ? img.currentSrc || img.src : '');
+        };
+        card.addEventListener('click', trigger);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            trigger();
+          }
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closePlaceModal();
+      });
+    }
+
     // Initialize App
     window.addEventListener('DOMContentLoaded', async () => {
       syncChromeOffsets();
+      initInteractivePostcards();
       window.addEventListener('resize', syncChromeOffsets);
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(syncChromeOffsets);
