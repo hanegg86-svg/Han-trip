@@ -113,6 +113,38 @@
       width: 100%;
       height: auto;
     }
+    .postcard-media {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1E463A 0%, #2C7A7B 100%);
+    }
+    .postcard-img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .postcard:hover .postcard-img {
+      transform: scale(1.03);
+    }
+    .postcard-badge {
+      position: absolute;
+      left: 0.75rem;
+      bottom: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      background: rgba(15, 42, 34, 0.72);
+      backdrop-filter: blur(6px);
+      color: #FAF7F2;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+    }
 
     /* Audio wave animation */
     .sound-wave {
@@ -291,56 +323,41 @@
           จัดทริปสบายๆ อบอุ่นสำหรับครอบครัว 3 เจเนอเรชัน
         </p>
 
-        <!-- Postcard Illustration: Kaeng Krachan Sunrise River -->
+        <!-- Postcard Photo: Kaeng Krachan National Park -->
         <div class="postcard max-w-2xl mx-auto mb-6 border-2 border-white/25 shadow-2xl">
-          <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพโปสการ์ดวิวแม่น้ำเพชรบุรีและภูเขาแก่งกระจานยามเช้า">
-            <defs>
-              <linearGradient id="skyCover" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1E463A"/>
-                <stop offset="48%" stop-color="#2C7A7B"/>
-                <stop offset="80%" stop-color="#F6AD55"/>
-                <stop offset="100%" stop-color="#FEEBC8"/>
-              </linearGradient>
-              <linearGradient id="waterCover" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FBD38D"/>
-                <stop offset="45%" stop-color="#2C7A7B"/>
-                <stop offset="100%" stop-color="#17382E"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="210" fill="url(#skyCover)"/>
-            <!-- Rising Sun -->
-            <circle cx="400" cy="155" r="52" fill="#FEEBC8" opacity="0.95"/>
-            <circle cx="400" cy="155" r="72" fill="#FBD38D" opacity="0.25"/>
-            <!-- Back Mountains -->
-            <path d="M0,185 Q140,85 280,150 T560,115 T800,155 L800,210 L0,210 Z" fill="#1F5146" opacity="0.85"/>
-            <!-- Mist layer -->
-            <path d="M0,175 Q200,150 400,175 T800,168 L800,205 L0,205 Z" fill="#FAF7F2" opacity="0.35"/>
-            <!-- Front Mountains -->
-            <path d="M0,210 Q110,120 250,185 Q370,130 510,190 Q660,110 800,180 L800,210 Z" fill="#16382E"/>
-            <!-- Water -->
-            <rect y="205" width="800" height="95" fill="url(#waterCover)"/>
-            <!-- Sun reflection -->
-            <ellipse cx="400" cy="222" rx="68" ry="6" fill="#FEEBC8" opacity="0.65"/>
-            <ellipse cx="400" cy="240" rx="48" ry="4" fill="#FEEBC8" opacity="0.45"/>
-            <ellipse cx="400" cy="256" rx="30" ry="3" fill="#FEEBC8" opacity="0.3"/>
-            <!-- Cozy Riverside Cabin -->
-            <g transform="translate(595,158)">
-              <rect x="10" y="25" width="90" height="40" rx="3" fill="#744210"/>
-              <polygon points="0,28 55,0 110,28" fill="#D97706"/>
-              <rect x="28" y="37" width="18" height="16" rx="2" fill="#FEEBC8"/>
-              <rect x="64" y="37" width="18" height="28" rx="2" fill="#4A2B0A"/>
-              <line x1="15" y1="65" x2="15" y2="85" stroke="#4A2B0A" stroke-width="4"/>
-              <line x1="95" y1="65" x2="95" y2="85" stroke="#4A2B0A" stroke-width="4"/>
-            </g>
-            <!-- Pine trees left -->
-            <g fill="#0F2A22">
-              <polygon points="55,210 80,145 105,210"/>
-              <polygon points="85,210 115,125 145,210"/>
-              <polygon points="120,210 142,160 164,210"/>
-            </g>
-          </svg>
-          <div class="bg-white text-pine px-4 py-2 text-xs sm:text-sm font-heading">
-            โปสการ์ดทริปส่งท้ายปีเก่า ต้อนรับปีใหม่ • เรือนวารี รีสอร์ท ริมแม่น้ำเพชรบุรี
+          <div class="postcard-media">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Kaeng_Krachan_National_Park_Petchaburi_Thailand.jpg?width=1280"
+              alt="วิวธรรมชาติและขุนเขา อุทยานแห่งชาติแก่งกระจาน จังหวัดเพชรบุรี"
+              class="postcard-img h-44 sm:h-52"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            >
+            <svg style="display:none" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพโปสการ์ดวิวแม่น้ำเพชรบุรีและภูเขาแก่งกระจานยามเช้า">
+              <defs>
+                <linearGradient id="skyCover" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1E463A"/>
+                  <stop offset="48%" stop-color="#2C7A7B"/>
+                  <stop offset="80%" stop-color="#F6AD55"/>
+                  <stop offset="100%" stop-color="#FEEBC8"/>
+                </linearGradient>
+                <linearGradient id="waterCover" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FBD38D"/>
+                  <stop offset="45%" stop-color="#2C7A7B"/>
+                  <stop offset="100%" stop-color="#17382E"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="210" fill="url(#skyCover)"/>
+              <circle cx="400" cy="155" r="52" fill="#FEEBC8" opacity="0.95"/>
+              <path d="M0,185 Q140,85 280,150 T560,115 T800,155 L800,210 L0,210 Z" fill="#1F5146" opacity="0.85"/>
+              <path d="M0,210 Q110,120 250,185 Q370,130 510,190 Q660,110 800,180 L800,210 Z" fill="#16382E"/>
+              <rect y="205" width="800" height="95" fill="url(#waterCover)"/>
+            </svg>
+            <span class="postcard-badge">📍 อุทยานแห่งชาติแก่งกระจาน จ.เพชรบุรี</span>
+          </div>
+          <div class="bg-white text-pine px-4 py-2 text-xs sm:text-sm font-heading flex flex-wrap items-center justify-between gap-1">
+            <span>โปสการ์ดทริปส่งท้ายปีเก่า ต้อนรับปีใหม่ • เรือนวารี รีสอร์ท ริมแม่น้ำเพชรบุรี</span>
+            <span class="text-[11px] text-pine/50 font-body">ภาพ: Wikimedia Commons (CC BY-SA)</span>
           </div>
         </div>
 
@@ -365,39 +382,25 @@
           <h2 class="text-2xl sm:text-3xl font-heading font-bold text-pine">สรุปสมาชิก 2 คัน & ที่พักหลัก</h2>
         </div>
 
-        <!-- Scenic Illustration: Two Family Cars on Green Road -->
+        <!-- Scenic Photo: Kaeng Krachan Lake -->
         <div class="postcard mb-6">
-          <svg viewBox="0 0 900 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพประกอบครอบครัวขับรถ 2 คันมุ่งหน้าแก่งกระจาน">
-            <rect width="900" height="210" fill="#E6F0EC"/>
-            <path d="M0,145 Q220,70 460,125 T900,95 L900,210 L0,210 Z" fill="#9AE6B4" opacity="0.5"/>
-            <path d="M0,165 Q280,105 560,148 T900,125 L900,210 L0,210 Z" fill="#2C7A7B" opacity="0.35"/>
-            <!-- Sun -->
-            <circle cx="770" cy="52" r="28" fill="#FBD38D"/>
-            <!-- Road -->
-            <rect y="160" width="900" height="50" fill="#374151"/>
-            <line x1="0" y1="185" x2="900" y2="185" stroke="#FBBF24" stroke-width="3" stroke-dasharray="28 18"/>
-            <!-- Car 1 -->
-            <g transform="translate(210,122)">
-              <rect x="0" y="18" width="130" height="32" rx="10" fill="#1E463A"/>
-              <path d="M22,18 L40,2 L96,2 L116,18 Z" fill="#2C7A7B"/>
-              <circle cx="30" cy="52" r="12" fill="#111827"/>
-              <circle cx="30" cy="52" r="5" fill="#E5E7EB"/>
-              <circle cx="100" cy="52" r="12" fill="#111827"/>
-              <circle cx="100" cy="52" r="5" fill="#E5E7EB"/>
-              <text x="65" y="40" text-anchor="middle" fill="#FAF7F2" font-size="12" font-family="Prompt,sans-serif" font-weight="bold">คันที่ 1</text>
-            </g>
-            <!-- Car 2 -->
-            <g transform="translate(460,122)">
-              <rect x="0" y="18" width="130" height="32" rx="10" fill="#D97706"/>
-              <path d="M22,18 L40,2 L96,2 L116,18 Z" fill="#F59E0B"/>
-              <circle cx="30" cy="52" r="12" fill="#111827"/>
-              <circle cx="30" cy="52" r="5" fill="#E5E7EB"/>
-              <circle cx="100" cy="52" r="12" fill="#111827"/>
-              <circle cx="100" cy="52" r="5" fill="#E5E7EB"/>
-              <text x="65" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="Prompt,sans-serif" font-weight="bold">คันที่ 2</text>
-            </g>
-          </svg>
-          <div class="px-4 py-2 bg-white text-xs sm:text-sm text-pine/80 font-heading flex justify-between">
+          <div class="postcard-media">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Boats_at_Kaengkrachan_lake.jpg?width=1280"
+              alt="บรรยากาศริมทะเลสาบแก่งกระจาน จังหวัดเพชรบุรี"
+              class="postcard-img h-44 sm:h-56"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            >
+            <svg style="display:none" viewBox="0 0 900 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพประกอบครอบครัวขับรถ 2 คันมุ่งหน้าแก่งกระจาน">
+              <rect width="900" height="210" fill="#E6F0EC"/>
+              <path d="M0,145 Q220,70 460,125 T900,95 L900,210 L0,210 Z" fill="#9AE6B4" opacity="0.5"/>
+              <rect y="160" width="900" height="50" fill="#374151"/>
+            </svg>
+            <span class="postcard-badge">🚤 ริมทะเลสาบแก่งกระจาน จ.เพชรบุรี</span>
+          </div>
+          <div class="px-4 py-2 bg-white text-xs sm:text-sm text-pine/80 font-heading flex flex-wrap justify-between gap-1">
             <span>นนทบุรี → เพชรบุรี → แก่งกระจาน (รถ 2 คัน รวม 8 คน)</span>
             <span class="text-river font-semibold">เดินทางสบายๆ ไม่เร่งรีบ</span>
           </div>
@@ -469,26 +472,32 @@
           <h2 class="text-2xl sm:text-3xl font-heading font-bold text-pine">นนทบุรี – เช็กอินแก่งกระจาน – เคาท์ดาวน์ริมน้ำ</h2>
         </div>
 
-        <!-- Scenic Illustration: Kaeng Krachan Dam Sunset -->
+        <!-- Scenic Photo: Kaeng Krachan Dam Sunset -->
         <div class="postcard mb-5">
-          <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพพระอาทิตย์ตกที่สันเขื่อนแก่งกระจาน">
-            <defs>
-              <linearGradient id="sunsetDay1" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#312E81"/>
-                <stop offset="40%" stop-color="#C05621"/>
-                <stop offset="85%" stop-color="#F6AD55"/>
-                <stop offset="100%" stop-color="#FEEBC8"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="150" fill="url(#sunsetDay1)"/>
-            <circle cx="400" cy="118" r="42" fill="#FEEBC8"/>
-            <path d="M0,145 Q180,80 350,130 T800,115 L800,155 L0,155 Z" fill="#2D3748" opacity="0.7"/>
-            <rect y="150" width="800" height="70" fill="#2C5282"/>
-            <ellipse cx="400" cy="166" rx="75" ry="6" fill="#FBD38D" opacity="0.75"/>
-            <!-- Dam embankment bridge line -->
-            <rect y="146" width="800" height="8" fill="#4A5568"/>
-            <line x1="0" y1="146" x2="800" y2="146" stroke="#CBD5E0" stroke-width="2" stroke-dasharray="16 14"/>
-          </svg>
+          <div class="postcard-media">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/%E0%B9%81%E0%B8%AA%E0%B8%87%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2_%E0%B8%93_%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99.jpg?width=1280"
+              alt="แสงสุดท้ายยามเย็นที่เขื่อนและอุทยานแห่งชาติแก่งกระจาน"
+              class="postcard-img h-44 sm:h-56"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            >
+            <svg style="display:none" viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพพระอาทิตย์ตกที่สันเขื่อนแก่งกระจาน">
+              <defs>
+                <linearGradient id="sunsetDay1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#312E81"/>
+                  <stop offset="40%" stop-color="#C05621"/>
+                  <stop offset="85%" stop-color="#F6AD55"/>
+                  <stop offset="100%" stop-color="#FEEBC8"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="150" fill="url(#sunsetDay1)"/>
+              <circle cx="400" cy="118" r="42" fill="#FEEBC8"/>
+              <rect y="150" width="800" height="70" fill="#2C5282"/>
+            </svg>
+            <span class="postcard-badge">🌅 แสงสุดท้าย ณ แก่งกระจาน</span>
+          </div>
           <div class="px-4 py-2 bg-white text-xs sm:text-sm font-heading text-pine/80">
             บรรยากาศยามเย็นส่งท้ายปี ณ สันเขื่อนแก่งกระจาน • อากาศเย็นสบาย เดินน้อย ถ่ายรูปครอบครัวสวยมาก
           </div>
@@ -556,28 +565,43 @@
         <!-- Two Scenic Postcards Side-by-Side -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
           <div class="postcard">
-            <svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ทะเลหมอกเขาพะเนินทุ่ง">
-              <rect width="400" height="170" fill="#2C7A7B"/>
-              <circle cx="290" cy="52" r="24" fill="#FEEBC8"/>
-              <path d="M0,130 Q90,55 180,105 T400,78 L400,170 L0,170 Z" fill="#1E463A"/>
-              <path d="M0,115 Q100,95 200,118 T400,108 L400,145 L0,145 Z" fill="#FAF7F2" opacity="0.72"/>
-              <path d="M0,140 Q120,122 240,142 T400,130 L400,170 L0,170 Z" fill="#FFFFFF" opacity="0.85"/>
-            </svg>
+            <div class="postcard-media">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Khao_Phanoen_Thung_viewpoint_Kaeng_Krachan_National_Park_4.jpg?width=1000"
+                alt="จุดชมวิวทะเลหมอก เขาพะเนินทุ่ง อุทยานแห่งชาติแก่งกระจาน"
+                class="postcard-img h-44 sm:h-48"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              >
+              <svg style="display:none" viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ทะเลหมอกเขาพะเนินทุ่ง">
+                <rect width="400" height="170" fill="#2C7A7B"/>
+                <circle cx="290" cy="52" r="24" fill="#FEEBC8"/>
+                <path d="M0,130 Q90,55 180,105 T400,78 L400,170 L0,170 Z" fill="#1E463A"/>
+                <path d="M0,140 Q120,122 240,142 T400,130 L400,170 L0,170 Z" fill="#FFFFFF" opacity="0.85"/>
+              </svg>
+              <span class="postcard-badge">☁️ จุดชมวิวเขาพะเนินทุ่ง</span>
+            </div>
             <div class="px-3 py-2 bg-white text-xs font-heading text-pine">ทะเลหมอกยามเช้า เขาพะเนินทุ่ง (ทางโค้งใช้รถ 4x4)</div>
           </div>
 
           <div class="postcard">
-            <svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kissa cafe แก่งกระจาน">
-              <rect width="400" height="170" fill="#FEF3C7"/>
-              <rect x="65" y="75" width="270" height="80" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
-              <polygon points="50,80 200,32 350,80" fill="#1E463A"/>
-              <!-- Coffee Cup Icon -->
-              <g transform="translate(175,92)">
-                <rect x="0" y="14" width="38" height="28" rx="6" fill="#2C7A7B"/>
-                <path d="M38,20 C48,20 48,34 38,34" fill="none" stroke="#2C7A7B" stroke-width="4"/>
-                <path d="M12,8 Q10,2 14,-2 M24,8 Q22,2 26,-2" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
-              </g>
-            </svg>
+            <div class="postcard-media">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Espresso_coffee_and_Caffee_latte_and_wooden_table_in_a_cafe.jpg?width=1000"
+                alt="บรรยากาศคาเฟ่และเครื่องดื่มกาแฟช่วงบ่าย"
+                class="postcard-img h-44 sm:h-48"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              >
+              <svg style="display:none" viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kissa cafe แก่งกระจาน">
+                <rect width="400" height="170" fill="#FEF3C7"/>
+                <rect x="65" y="75" width="270" height="80" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+                <polygon points="50,80 200,32 350,80" fill="#1E463A"/>
+              </svg>
+              <span class="postcard-badge">☕ Kissa cafe' แก่งกระจาน</span>
+            </div>
             <div class="px-3 py-2 bg-white text-xs font-heading text-pine">Kissa cafe' พักจิบเครื่องดื่มคลายร้อนช่วงบ่าย</div>
           </div>
         </div>
@@ -643,24 +667,24 @@
           <h2 class="text-2xl sm:text-3xl font-heading font-bold text-pine">พักผ่อนริมน้ำ – มื้อเที่ยงเพชรบุรี – กลับนนทบุรี</h2>
         </div>
 
-        <!-- Scenic Illustration: Thai Family Dining & Riverside Morning -->
+        <!-- Scenic Photo: Thai Family Dining -->
         <div class="postcard mb-5">
-          <svg viewBox="0 0 800 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="โต๊ะอาหารไทยพร้อมหน้าพร้อมตาสำหรับครอบครัว">
-            <rect width="800" height="190" fill="#FEF3C7"/>
-            <ellipse cx="400" cy="145" rx="280" ry="38" fill="#92400E"/>
-            <ellipse cx="400" cy="136" rx="260" ry="32" fill="#B45309"/>
-            <!-- Thai Dishes -->
-            <ellipse cx="300" cy="132" rx="46" ry="16" fill="#FFFFFF"/>
-            <ellipse cx="300" cy="130" rx="34" ry="10" fill="#68D391"/>
-            <ellipse cx="400" cy="126" rx="52" ry="18" fill="#FFFFFF"/>
-            <ellipse cx="400" cy="124" rx="38" ry="11" fill="#F6AD55"/>
-            <ellipse cx="505" cy="134" rx="44" ry="15" fill="#FFFFFF"/>
-            <ellipse cx="505" cy="132" rx="32" ry="9" fill="#FC8181"/>
-            <!-- Warm Pendant Lamp -->
-            <line x1="400" y1="0" x2="400" y2="38" stroke="#1E463A" stroke-width="4"/>
-            <path d="M350,68 Q400,25 450,68 Z" fill="#1E463A"/>
-            <polygon points="355,68 445,68 510,120 290,120" fill="#FDE68A" opacity="0.35"/>
-          </svg>
+          <div class="postcard-media">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Tom_yam_kung_maenam.jpg?width=1280"
+              alt="อาหารไทยรสเด็ดสำหรับมื้อเที่ยงครอบครัวที่จังหวัดเพชรบุรี"
+              class="postcard-img h-44 sm:h-56"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            >
+            <svg style="display:none" viewBox="0 0 800 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="โต๊ะอาหารไทยพร้อมหน้าพร้อมตาสำหรับครอบครัว">
+              <rect width="800" height="190" fill="#FEF3C7"/>
+              <ellipse cx="400" cy="145" rx="280" ry="38" fill="#92400E"/>
+              <ellipse cx="400" cy="136" rx="260" ry="32" fill="#B45309"/>
+            </svg>
+            <span class="postcard-badge">🍲 มื้อเที่ยงอาหารไทย จ.เพชรบุรี</span>
+          </div>
           <div class="px-4 py-2 bg-white text-xs sm:text-sm font-heading text-pine/80">
             มื้อเที่ยงปิดทริปแบบอบอุ่น ณ ป้าหยันร้านอาหารไทยเพชรบุรี ก่อนเดินทางตรงกลับนนทบุรี
           </div>
