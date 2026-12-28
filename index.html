@@ -290,17 +290,24 @@
         <button onclick="goToSlide(2)" class="nav-pill px-3 py-1 rounded-lg transition" data-index="2">31 ธ.ค.</button>
         <button onclick="goToSlide(3)" class="nav-pill px-3 py-1 rounded-lg transition" data-index="3">1 ม.ค.</button>
         <button onclick="goToSlide(4)" class="nav-pill px-3 py-1 rounded-lg transition" data-index="4">2 ม.ค.</button>
-        <button onclick="goToSlide(5)" class="nav-pill px-3 py-1 rounded-lg transition" data-index="5">เช็กลิสต์</button>
+        <button onclick="goToSlide(5)" class="nav-pill px-3 py-1 rounded-lg transition" data-index="5">สรุป 3 วัน</button>
+        <button onclick="goToSlide(6)" class="nav-pill px-3 py-1 rounded-lg transition" data-index="6">เช็กลิสต์</button>
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Quick Jump to 1-Page Summary (Mobile/Tablet) -->
+        <button onclick="goToSlide(5)" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-heading font-semibold border border-sunset/35 bg-amber-50 text-sunset hover:bg-amber-100 transition" title="ดูสรุปโปรแกรมทั้งหมดในหน้าเดียว">
+          <span>📋</span>
+          <span>สรุป</span>
+        </button>
+
         <!-- Large Text Accessibility Button -->
         <button id="largeTextBtn" onclick="toggleLargeText()" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-heading font-semibold border border-pine/20 bg-white text-pine hover:bg-sage transition" title="ปรับตัวอักษรใหญ่สำหรับผู้สูงอายุ">
           <span>ก+</span>
           <span class="hidden sm:inline">ตัวอักษรใหญ่</span>
         </button>
 
-        <span id="slideCounter" class="text-xs font-heading font-medium text-pine/80 bg-pine/10 px-2.5 py-1 rounded-full">1 / 6</span>
+        <span id="slideCounter" class="text-xs font-heading font-medium text-pine/80 bg-pine/10 px-2.5 py-1 rounded-full">1 / 7</span>
       </div>
     </div>
 
@@ -417,12 +424,16 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button onclick="goToSlide(1)" class="inline-flex items-center gap-2 bg-sunset hover:bg-amber-600 text-white font-heading font-semibold px-7 py-3.5 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 text-base">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <button onclick="goToSlide(1)" class="inline-flex items-center gap-2 bg-sunset hover:bg-amber-600 text-white font-heading font-semibold px-6 py-3 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 text-sm sm:text-base">
             <span>เริ่มชมโปรแกรม</span>
             <span>→</span>
           </button>
-          <button onclick="playCurrentSlideAudio()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-cream border border-white/30 font-heading font-semibold px-6 py-3.5 rounded-2xl transition text-base">
+          <button onclick="goToSlide(5)" class="inline-flex items-center gap-2 bg-white text-pine hover:bg-sage font-heading font-semibold px-5 py-3 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 text-sm sm:text-base">
+            <span>📋</span>
+            <span>สรุปโปรแกรมหน้าเดียว</span>
+          </button>
+          <button onclick="playCurrentSlideAudio()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-cream border border-white/30 font-heading font-semibold px-5 py-3 rounded-2xl transition text-sm sm:text-base">
             <span>🔊</span>
             <span>ฟังแนะนำทริป</span>
           </button>
@@ -934,8 +945,165 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 6: CHECKLIST & PHONES ==================== -->
+    <!-- ==================== SLIDE 6: ONE-PAGE SUMMARY ==================== -->
     <section class="slide" data-slide="5">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="inline-block text-xs font-heading font-semibold text-white bg-pine px-3 py-1 rounded-full mb-2">สรุปโปรแกรมทั้งทริป • 3 วัน 2 คืน</span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-bold text-pine">ตารางเที่ยวทั้งหมดในหน้าเดียว</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-pine/70 font-heading">แตะปุ่ม 📍 เพื่อเปิด Google Maps นำทางได้ทันที</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Day 1 Summary Card -->
+          <div class="bg-white rounded-2xl border border-pine/15 shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-pine text-cream px-4 py-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] text-amber-200 font-heading">วันที่ 1 • พฤ. 31 ธ.ค. 2569</div>
+                <div class="font-heading font-bold text-sm sm:text-base">นนทบุรี → แก่งกระจาน</div>
+              </div>
+              <button onclick="goToSlide(2)" class="text-[11px] font-heading bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg shrink-0 transition">รายละเอียด →</button>
+            </div>
+            <ul class="divide-y divide-pine/10 p-3 space-y-1 text-xs sm:text-sm">
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-pine bg-sage px-2 py-0.5 rounded-md text-[11px] mr-1.5">10:30–12:00</span>
+                  <span class="font-medium text-pine">มื้อเที่ยง ร้านอาหารเปลญวน</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%8D%E0%B8%A7%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-river bg-river/10 px-2 py-0.5 rounded-md text-[11px] mr-1.5">13:30–14:30</span>
+                  <span class="font-medium text-pine">เช็กอิน เรือนวารี รีสอร์ท</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%A7%E0%B8%B2%E0%B8%A3%E0%B8%B5%20%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-sunset bg-sunset/10 px-2 py-0.5 rounded-md text-[11px] mr-1.5">16:00–17:30</span>
+                  <span class="font-medium text-pine">พระอาทิตย์ตก เขื่อนแก่งกระจาน</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B9%80%E0%B8%82%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-pine bg-sage px-2 py-0.5 rounded-md text-[11px] mr-1.5">18:00–19:30</span>
+                  <span class="font-medium text-pine">มื้อเย็น ร้านอาหารริมแก่ง</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-pine/80 bg-cream px-2 py-0.5 rounded-md text-[11px] mr-1.5">19:30+</span>
+                  <span class="font-medium text-pine">เคาท์ดาวน์ เรือนวารี รีสอร์ท</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%A7%E0%B8%B2%E0%B8%A3%E0%B8%B5%20%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Day 2 Summary Card -->
+          <div class="bg-white rounded-2xl border border-river/25 shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-river text-white px-4 py-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] text-amber-200 font-heading">วันที่ 2 • ศ. 1 ม.ค. 2570</div>
+                <div class="font-heading font-bold text-sm sm:text-base">พะเนินทุ่ง – ตลาดน้ำ – คาเฟ่</div>
+              </div>
+              <button onclick="goToSlide(3)" class="text-[11px] font-heading bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg shrink-0 transition">รายละเอียด →</button>
+            </div>
+            <ul class="divide-y divide-pine/10 p-3 space-y-1 text-xs sm:text-sm">
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-pine bg-sage px-2 py-0.5 rounded-md text-[11px] mr-1.5">04:45–08:30</span>
+                  <span class="font-medium text-pine">เขาพะเนินทุ่ง (ครบ 8 คน)</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B8%88%E0%B8%B8%E0%B8%94%E0%B8%8A%E0%B8%A1%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%9E%E0%B8%B0%E0%B9%80%E0%B8%99%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%B8%E0%B9%88%E0%B8%87%20%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-river bg-river/10 px-2 py-0.5 rounded-md text-[11px] mr-1.5">09:30–11:30</span>
+                  <span class="font-medium text-pine">ตลาดริมน้ำจามจุรี บ้านถ้ำเสือ</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%88%E0%B8%B2%E0%B8%A1%E0%B8%88%E0%B8%B8%E0%B8%A3%E0%B8%B5%20%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%96%E0%B9%89%E0%B8%B3%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-sunset bg-sunset/10 px-2 py-0.5 rounded-md text-[11px] mr-1.5">12:00–13:30</span>
+                  <span class="font-medium text-pine">มื้อเที่ยง ร้านแก่งกระจานรีวิว</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%A7%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-river bg-river/10 px-2 py-0.5 rounded-md text-[11px] mr-1.5">14:00–15:30</span>
+                  <span class="font-medium text-pine">พักคลายร้อน Kissa cafe'</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Kissa%20cafe%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-pine/80 bg-cream px-2 py-0.5 rounded-md text-[11px] mr-1.5">16:00+</span>
+                  <span class="font-medium text-pine">พักผ่อน-มื้อเย็น เรือนวารี รีสอร์ท</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%A7%E0%B8%B2%E0%B8%A3%E0%B8%B5%20%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Day 3 Summary Card -->
+          <div class="bg-white rounded-2xl border border-sunset/30 shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-sunset text-white px-4 py-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] text-amber-100 font-heading">วันที่ 3 • ส. 2 ม.ค. 2570</div>
+                <div class="font-heading font-bold text-sm sm:text-base">เพชรบุรี → กลับนนทบุรี</div>
+              </div>
+              <button onclick="goToSlide(4)" class="text-[11px] font-heading bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg shrink-0 transition">รายละเอียด →</button>
+            </div>
+            <ul class="divide-y divide-pine/10 p-3 space-y-1 text-xs sm:text-sm">
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-pine bg-sage px-2 py-0.5 rounded-md text-[11px] mr-1.5">08:00–10:00</span>
+                  <span class="font-medium text-pine">อาหารเช้า-เดินเล่น เรือนวารี</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%A7%E0%B8%B2%E0%B8%A3%E0%B8%B5%20%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97%20%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B2%E0%B8%99%20%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-river bg-river/10 px-2 py-0.5 rounded-md text-[11px] mr-1.5">10:00–10:30</span>
+                  <span class="font-medium text-pine">เช็กเอาต์ ออกเดินทางเข้าเมือง</span>
+                </div>
+                <span class="text-[11px] text-pine/50 font-heading shrink-0">🚗 รถ 2 คัน</span>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-sunset bg-sunset/10 px-2 py-0.5 rounded-md text-[11px] mr-1.5">11:30–13:00</span>
+                  <span class="font-medium text-pine">มื้อเที่ยง ป้าหยันร้านอาหารไทย</span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%A2%E0%B8%B1%E0%B8%99%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-heading bg-emerald-50 text-pine hover:bg-emerald-100 border border-pine/15 px-2 py-1 rounded-lg transition">📍 แผนที่</a>
+              </li>
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block font-heading font-semibold text-pine bg-sage px-2 py-0.5 rounded-md text-[11px] mr-1.5">13:00–16:30</span>
+                  <span class="font-medium text-pine">ขับตรงกลับนนทบุรีโดยสวัสดิภาพ</span>
+                </div>
+                <span class="text-[11px] text-pine/50 font-heading shrink-0">🏠 3–4 ชม.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-pine/85 flex flex-wrap items-center justify-between gap-2">
+          <span>💛 <strong class="font-heading text-sunset">สรุปสำคัญ:</strong> รถ 2 คัน รวม 8 คน • พัก <strong>เรือนวารี รีสอร์ท</strong> 2 คืน • ผู้ใหญ่ 70 ปีขึ้นเขาพะเนินทุ่งด้วยกันครบทุกคน</span>
+          <button onclick="goToSlide(6)" class="text-xs font-heading font-semibold text-pine bg-white hover:bg-sage border border-pine/20 px-3 py-1.5 rounded-xl transition shrink-0">ไปเช็กลิสต์ & เบอร์โทร →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: CHECKLIST & PHONES ==================== -->
+    <section class="slide" data-slide="6">
       <div class="max-w-5xl mx-auto">
         <div class="mb-5">
           <span class="inline-block text-xs font-heading font-semibold text-sunset bg-sunset/10 px-3 py-1 rounded-full mb-2">เตรียมพร้อมก่อนเดินทาง</span>
@@ -1055,6 +1223,7 @@
         <button onclick="goToSlide(3)" class="dot h-2.5 rounded-full transition-all duration-300" aria-label="สไลด์ 4"></button>
         <button onclick="goToSlide(4)" class="dot h-2.5 rounded-full transition-all duration-300" aria-label="สไลด์ 5"></button>
         <button onclick="goToSlide(5)" class="dot h-2.5 rounded-full transition-all duration-300" aria-label="สไลด์ 6"></button>
+        <button onclick="goToSlide(6)" class="dot h-2.5 rounded-full transition-all duration-300" aria-label="สไลด์ 7"></button>
       </div>
 
       <button id="nextBtn" onclick="nextSlide()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-heading text-sm font-medium text-cream bg-pine hover:bg-pine/90 disabled:opacity-35 disabled:pointer-events-none transition">
@@ -1130,7 +1299,11 @@
         text: "วันสุดท้าย วันเสาร์ที่สองมกราคม วันนี้ไม่ต้องรีบเลยครับ ตื่นสายได้ตามสบายตั้งแต่แปดโมงถึงสิบโมง ทานอาหารเช้า เดินเล่นรับลมริมน้ำ แล้วค่อยๆ เช็กเอาต์ช่วงสิบโมงถึงสิบโมงครึ่ง สิบเอ็ดโมงครึ่งแวะทานมื้อเที่ยงปิดทริปอร่อยๆ ที่ร้านป้าหยันร้านอาหารไทยเพชรบุรี จากนั้นบ่ายโมงขับตรงกลับนนทบุรีโดยสวัสดิภาพครับ"
       },
       {
-        title: "สไลด์ที่ 6: เช็กลิสต์และเบอร์โทรสำคัญ",
+        title: "สไลด์ที่ 6: สรุปโปรแกรมทั้ง 3 วันในหน้าเดียว",
+        text: "หน้านี้สรุปโปรแกรมเที่ยวทั้งหมดสามวันสองคืนไว้ในหน้าเดียวพร้อมเวลาและปุ่มเปิดแผนที่กูเกิลแมปส์ครบทุกจุดครับ วันแรกสามสิบเอ็ดธันวาคม แวะร้านเปลญวน เช็กอินเรือนวารี ชมพระอาทิตย์ตกเขื่อนแก่งกระจาน และทานมื้อเย็นร้านริมแก่ง วันที่สองหนึ่งมกราคม ขึ้นเขาพะเนินทุ่งครบแปดคน แวะตลาดริมน้ำจามจุรี มื้อเที่ยงร้านแก่งกระจานรีวิว และคิสซ่าคาเฟ่ วันสุดท้ายสองมกราคม พักผ่อนริมน้ำ แวะทานมื้อเที่ยงร้านป้าหยัน แล้วขับตรงกลับนนทบุรีโดยสวัสดิภาพครับ"
+      },
+      {
+        title: "สไลด์ที่ 7: เช็กลิสต์และเบอร์โทรสำคัญ",
         text: "หน้าสุดท้ายเป็นเช็กลิสต์ของที่ต้องเตรียม ทั้งยาประจำตัวผู้สูงอายุ ยาแก้เมารถ เสื้อกันหนาวสำหรับเขาพะเนินทุ่ง และชุดว่ายน้ำของเด็กๆ สามารถกดติ๊กถูกไว้ได้เลย ระบบจะบันทึกให้อัตโนมัติครับ ด้านขวามือรวมเบอร์โทรศัพท์สำคัญ กดคัดลอกเพื่อโทรจองโต๊ะล่วงหน้าสองถึงสามวันได้เลยครับ"
       }
     ];
