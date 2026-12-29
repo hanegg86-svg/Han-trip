@@ -307,6 +307,11 @@
           <span class="hidden sm:inline">ตัวอักษรใหญ่</span>
         </button>
 
+        <!-- Force Refresh Button (for PWA cache busting) -->
+        <button onclick="forceRefreshApp()" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl text-xs font-heading font-semibold border border-pine/20 bg-white text-pine hover:bg-sage transition active:scale-95" title="รีเฟรชข้อมูลล่าสุด" aria-label="รีเฟรชข้อมูลล่าสุด">
+          <span>🔄</span>
+        </button>
+
         <span id="slideCounter" class="text-xs font-heading font-medium text-pine/80 bg-pine/10 px-2.5 py-1 rounded-full">1 / 7</span>
       </div>
     </div>
@@ -1712,6 +1717,14 @@
       clearAndSeedDB(checklistItems);
       renderChecklist();
       showToast('รีเซ็ตเช็กลิสต์เรียบร้อยแล้ว');
+    }
+
+    // Force refresh with cache-busting query param (useful in installed PWA mode)
+    function forceRefreshApp() {
+      showToast('กำลังรีเฟรชข้อมูลล่าสุด...');
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now().toString());
+      window.location.replace(url.toString());
     }
 
     // Dynamically sync fixed header/footer heights so slide top/bottom content is never obscured
